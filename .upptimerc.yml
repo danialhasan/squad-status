@@ -1,36 +1,53 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Squad Status Page Configuration
+owner: danialhasan
+repo: squad-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Test Broken Site
-    url: https://thissitedoesnotexist.koj.co
-  - name: IPv6 test
-    url: forwardemail.net
-    port: 80
-    check: "tcp-ping"
-    ipv6: true
+  - name: Squad API (Local Dev)
+    url: http://localhost:3000/health
+    expectedStatusCodes:
+      - 200
+
+  - name: Squad WebSocket (Local Dev)
+    url: http://localhost:8080/health
+    expectedStatusCodes:
+      - 200
+
+  - name: Supabase Database
+    url: https://crjtytypinybbhmceubm.supabase.co/rest/v1/
+    headers:
+      - "apikey: $SUPABASE_ANON_KEY"
+    expectedStatusCodes:
+      - 200
+      - 401  # Without auth, returns 401 (but service is up)
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.trysquad.ai
+  logoUrl: https://raw.githubusercontent.com/danialhasan/squad/main/apps/desktop/public/logo.png
+  name: Squad Status
+  introTitle: "**Squad** System Status"
+  introMessage: Real-time monitoring of Squad services - API, WebSocket, and Database
   navbar:
     - title: Status
       href: /
     - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+      href: https://github.com/danialhasan/squad
+    - title: Squad
+      href: https://trysquad.ai
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+# Upptime configuration
+workflowSchedule:
+  graphs: "0 0 * * *"  # Generate graphs daily
+  responseTime: "0 23 * * *"  # Update response times
+  staticSite: "0 1 * * *"  # Rebuild site
+  summary: "0 0 * * *"  # Update summary
+  updateTemplate: "0 0 * * *"  # Update template
+  updates: "0 3 * * *"  # Check for updates
+  uptime: "*/5 * * * *"  # Check uptime every 5 minutes
+
+# Notification settings (optional)
+# assignees:
+#   - danialhasan
+
+# User agent for requests
+user-agent: upptime-bot
